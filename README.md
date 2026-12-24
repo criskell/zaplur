@@ -1,8 +1,16 @@
 # Zaplur
 
+Português | [English](README.en.md)
+
 Extensão do Chrome que cobre nomes, fotos e mensagens no WhatsApp Web.
 
 Ao ativar, o que já estava na conversa fica coberto. O que chegar depois aparece.
+
+| Desligado | Ligado |
+|---|---|
+| ![Conversa visível](docs/off.png) | ![Conversa coberta](docs/on.png) |
+
+As imagens são de uma página de demonstração.
 
 ## Instalar
 
@@ -21,6 +29,8 @@ Controle pelo ícone na barra do Chrome ou pelos atalhos:
 | Alt+M | cobre a conversa inteira |
 
 O botão de olho mostra uma mensagem por vez.
+
+<img src="docs/popup.png" alt="Controles na barra do Chrome" width="270">
 
 ## Limites
 
