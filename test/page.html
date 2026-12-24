@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<div data-testid="cell-frame-title"><span id="name">Fulano</span></div>
+<div id="main">
+  <header><span dir="auto" id="title">Canal X</span></header>
+  <div data-testid="conv-msg-1" id="old"><div data-testid="msg-container"><div data-pre-plain-text="[10:00, 01/01/2020] A: ">velha</div></div></div>
+  <div data-testid="conv-msg-2" id="new"><div data-testid="msg-container"><div data-pre-plain-text="[10:00, 01/01/2099] A: ">nova</div></div></div>
+</div>
+<script>localStorage.clear()</script>
+<script src="../extension/content.js"></script>
+<script>
+const covered = id => {
+  const element = document.getElementById(id);
+  const target = element.closest('[data-testid=cell-frame-title]') ?? element.querySelector('[data-testid=msg-container]');
+  if (target.hasAttribute('data-zaplur-shown')) return 'visivel';
+  return getComputedStyle(target.firstElementChild).opacity === '0' ? 'tarjado' : 'visivel';
+};
+const press = code => dispatchEvent(new KeyboardEvent('keydown', { code, altKey: true }));
+const out = [];
+const log = step => out.push(`${step}: nome=${covered('name')} antiga=${covered('old')} nova=${covered('new')}`);
+(async () => {
+  const settle = () => new Promise(r => setTimeout(r, 300));
+  await settle(); log('inicio');
+  const eye = document.querySelector('#old .zaplur-eye');
+  eye.click(); await settle(); log('clicou no olho');
+  eye.click(); await settle(); log('clicou de novo');
+  press('KeyM'); await settle(); log('alt+m');
+  press('KeyM'); press('KeyB'); await settle(); log('alt+b');
+  press('KeyZ'); await settle(); log('desligado');
+  document.dispatchEvent(new CustomEvent('zaplur:request', { detail: 'KeyZ' })); await settle(); log('popup liga');
+  const pre = document.createElement('pre'); pre.id = 'res'; pre.textContent = out.join('\n'); document.body.append(pre);
+})();
+</script>
